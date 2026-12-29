@@ -843,6 +843,13 @@ void render_polyrep(void* node) {
 		}
 	}
 
+	/* explicit tangents; r->tangent is null when the Tangent node has gone away.
+	   A disabled attribute reads (0,0,0,1), which the shader treats as "no tangent". */
+	if (pr->tangent && pr->VBO_buffers[TANGENT_VBO] != 0) {
+		FW_GL_BINDBUFFER(GL_ARRAY_BUFFER, pr->VBO_buffers[TANGENT_VBO]);
+		FW_GL_TANGENT_POINTER(GL_FLOAT, 0, 0);
+	}
+
 	if (pr->VBO_buffers[FOG_VBO] != 0) {
 		FW_GL_BINDBUFFER(GL_ARRAY_BUFFER, pr->VBO_buffers[FOG_VBO]);
 		FW_GL_FOG_POINTER(GL_FLOAT, 0, 0);
@@ -1782,6 +1789,8 @@ void compile_polyrep(void *innode, void *coord, void *fogCoord, void *color, voi
 	FREE_IF_NZ(polyrep->colindex);
 	FREE_IF_NZ(polyrep->color);
 	FREE_IF_NZ(polyrep->norindex);
+	FREE_IF_NZ(polyrep->tanindex);
+	FREE_IF_NZ(polyrep->tangent);
 	FREE_IF_NZ(polyrep->normal);
 	FREE_IF_NZ(polyrep->flat_normal);
 	FREE_IF_NZ(polyrep->tcindex);
@@ -1842,6 +1851,8 @@ void delete_geomrep(struct X3D_Node *node){
 			FREE_IF_NZ(pr->cindex);   /* triples (per triangle) */
 			FREE_IF_NZ(pr->colindex);   /* triples (per triangle) */
 			FREE_IF_NZ(pr->norindex);
+			FREE_IF_NZ(pr->tanindex);
+			FREE_IF_NZ(pr->tangent);
 			FREE_IF_NZ(pr->tcindex); /* triples or null */
 			FREE_IF_NZ(pr->tri_indices);
 			FREE_IF_NZ(pr->wire_indices);

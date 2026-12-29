@@ -473,6 +473,7 @@ uniform mat4 fw_ModelViewInverseMatrix; \n\
 //#endif //CUB \n\
 attribute vec4 fw_Vertex; \n\
 attribute vec3 fw_Normal; \n\
+attribute vec4 fw_Tangent; \n\
 #ifdef SKINNING \n\
 attribute int fw_Cindex; \n\
 layout (std430, binding = 10) buffer BufferBlock1 { \n\
@@ -671,6 +672,7 @@ varying vec2 hatchPosition; \n\
  \n\
 varying vec4 castle_vertex_eye; \n\
 varying vec3 castle_normal_eye; \n\
+varying vec4 castle_tangent_eye; \n\
 varying vec4 castle_Color; //DA diffuse ambient term \n\
  \n\
 //uniform float castle_MaterialDiffuseAlpha; \n\
@@ -880,6 +882,7 @@ void main(void) \n\
   } \n\
   #endif //PARTICLE \n\
   vec3 normal_object = fw_Normal; \n\
+  vec3 tangent_object = fw_Tangent.xyz; \n\
   #ifdef SKINNING \n\
   //ivec4 pvi = PVI[fw_Cindex]; \n\
   //vec4 pvw = PVW[fw_Cindex]; \n\
@@ -888,6 +891,10 @@ void main(void) \n\
   normal_object += JN[pvi.g-1]*pvw.g*fw_Normal; \n\
   normal_object += JN[pvi.b-1]*pvw.b*fw_Normal; \n\
   normal_object += JN[pvi.a-1]*pvw.a*fw_Normal; \n\
+  // tangents lie in the surface, so they follow the position matrices, not the normal matrices \n\
+  vec4 tan_obj = vec4(fw_Tangent.xyz, 0.0); \n\
+  tangent_object = (JT[pvi.r-1]*pvw.r*tan_obj + JT[pvi.g-1]*pvw.g*tan_obj \n\
+    + JT[pvi.b-1]*pvw.b*tan_obj + JT[pvi.a-1]*pvw.a*tan_obj).xyz; \n\
   #endif //SKINNING \n\
   /* PLUG: vertex_object_space_change (vertex_object, normal_object) */ \n\
   /* PLUG: vertex_object_space (vertex_object, normal_object) */ \n\
@@ -926,6 +933,9 @@ void main(void) \n\
   } \n\
   #endif //PARTICLE \n\
   castle_normal_eye = normalize( (fw_NormalMatrix * vec4(normal_object,1.0)).xyz); \n\
+  // a mirroring modelview reverses handedness, so flip w to match \n\
+  float tangent_mirror = dot(fw_ModelViewMatrix[0].xyz, cross(fw_ModelViewMatrix[1].xyz, fw_ModelViewMatrix[2].xyz)) < 0.0 ? -1.0 : 1.0; \n\
+  castle_tangent_eye = vec4((fw_ModelViewMatrix * vec4(tangent_object,0.0)).xyz, fw_Tangent.w * tangent_mirror); \n\
   \n\
   /* PLUG: vertex_eye_space (castle_vertex_eye, castle_normal_eye) */ \n\
    \n\
@@ -1553,6 +1563,7 @@ uniform fogParams fw_fogparams; \n\
  \n\
 varying vec4 castle_vertex_eye; \n\
 varying vec3 castle_normal_eye; \n\
+varying vec4 castle_tangent_eye; \n\
 //#ifdef LIT \n\
 //#ifdef LITE \n\
 //per-fragment lighting ie phong \n\
@@ -1920,6 +1931,17 @@ vec3 getNormal(){ \n\
 		vec2 UV = fw_TexCoord[mat.cmap[mat.tstart[normal_image]]].xy; \n\
 			\n\
 		// Retrieve the tangent space matrix \n\
+		mat3 tbn; \n\
+		if(dot(castle_tangent_eye.xyz, castle_tangent_eye.xyz) > 1e-12){ \n\
+			// from a Tangent node: bitangent = cross(normal, tangent.xyz) * tangent.w \n\
+			// built on the front-face normal; a back face negates all three axes \n\
+			float face = gl_FrontFacing ? 1.0 : -1.0; \n\
+			vec3 n = normalize(castle_normal_eye); \n\
+			vec3 t = normalize(castle_tangent_eye.xyz - n * dot(n, castle_tangent_eye.xyz)); \n\
+			vec3 b = cross(n, t) * (castle_tangent_eye.w < 0.0 ? -1.0 : 1.0); \n\
+			tbn = mat3(t * face, b * face, n * face); \n\
+		} else { \n\
+			// no Tangent node: estimate from screen-space derivatives \n\
 		vec3 pos_dx = dFdx(castle_vertex_eye.xyz); \n\
 		vec3 pos_dy = dFdy(castle_vertex_eye.xyz); \n\
 		vec3 tex_dx = dFdx(vec3(UV, 0.0)); \n\
@@ -1928,7 +1950,8 @@ vec3 getNormal(){ \n\
 			\n\
 		t = normalize(t - N * dot(N, t)); \n\
 		vec3 b = normalize(cross(N, t)); \n\
-		mat3 tbn = mat3(t, b, N); \n\
+			tbn = mat3(t, b, N); \n\
+		} \n\
 		//vec4 nc = texture2D(textureUnit[mat.tindex[mat.tstart[0]]],fw_TexCoord[mat.cindex[normal_image]].xy); \n\
 		vec4 nc = sample_map(normal_image,0,false); \n\
 		vec3 ncn = vec3(nc.x * 2.0 - 1.0, nc.y * 2.0 - 1.0, nc.z * 2.0 - 1.0); //RGB decoded from [0,1] to [-1,1] \n\

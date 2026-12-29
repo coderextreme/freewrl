@@ -141,6 +141,40 @@ static void do_glColor4fv(struct SFColorRGBA *dest, GLfloat *param, int isRGBA) 
 }
 
 
+/* the Tangent child of a composed geometry node, or NULL */
+static struct X3D_Tangent *tangent_of(struct X3D_Node *node) {
+	struct X3D_Node *t = NULL;
+	switch (node->_nodeType) {
+#define TANGENT_CASE(TYPE) case NODE_##TYPE: t = ((struct X3D_##TYPE *)node)->tangent; break;
+		TANGENT_CASE(IndexedFaceSet)
+		TANGENT_CASE(IndexedQuadSet)
+		TANGENT_CASE(IndexedTriangleFanSet)
+		TANGENT_CASE(IndexedTriangleSet)
+		TANGENT_CASE(IndexedTriangleStripSet)
+		TANGENT_CASE(QuadSet)
+		TANGENT_CASE(TriangleFanSet)
+		TANGENT_CASE(TriangleSet)
+		TANGENT_CASE(TriangleStripSet)
+#undef TANGENT_CASE
+		default: break;
+	}
+	if (t && t->_nodeType != NODE_Tangent) {
+		ConsoleMessage("stream_polyrep, tangent expected %d, got %d\n", NODE_Tangent, t->_nodeType);
+		t = NULL;
+	}
+	return (struct X3D_Tangent *)t;
+}
+
+/* unit xyz and w of exactly +1 or -1; all zero means "derive it in the shader" */
+static void copy_tangent(float *dest, const float *src) {
+	float len = (float)sqrt(src[0]*src[0] + src[1]*src[1] + src[2]*src[2]);
+	if (len < 1e-6f) return;
+	dest[0] = src[0]/len;
+	dest[1] = src[1]/len;
+	dest[2] = src[2]/len;
+	dest[3] = src[3] < 0.0f ? -1.0f : 1.0f;
+}
+
 void stream_polyrep(void *innode, void *coord, void *fogCoord, void *color, void *normal, struct X3D_TextureCoordinate *texCoordNode) {
 /* takes indexes from make_genericFaceSet -there are 3x number of triangles indexes- 
    and iterates over the indexes, duplicating the shared vertices, so that vertices count is 3x ntri 
@@ -170,6 +204,8 @@ void stream_polyrep(void *innode, void *coord, void *fogCoord, void *color, void
 	float *newfog = NULL;
 	struct SFVec3f *newnorms = NULL;
 	struct SFColorRGBA *newcolors = NULL;
+	float *newtangents = NULL;
+	struct X3D_Tangent *tn = NULL;
 	struct SFColorRGBA *oldColorsRGBA = NULL;
 	float *newTexCoords[MAX_MULTITEXTURE];
 	bool temp_points = FALSE;
@@ -265,6 +301,8 @@ void stream_polyrep(void *innode, void *coord, void *fogCoord, void *color, void
 			return;
 		} else { normals = nc->vector.p; nnormals = nc->vector.n; }
 	}
+
+	tn = tangent_of(node);
 
 	if (r->tcoordtype) {
 		if ((r->tcoordtype != NODE_TextureCoordinate) && 
@@ -375,6 +413,11 @@ void stream_polyrep(void *innode, void *coord, void *fogCoord, void *color, void
 	if ((nnormals) || (r->normal)) {
 		newnorms = MALLOC (struct SFVec3f *, sizeof (struct SFVec3f)*r->ntri*3);
 	} else newnorms = 0;
+
+	if (tn && tn->vector.n > 0 && r->tanindex) {
+		newtangents = MALLOC (float *, sizeof(float)*4*r->ntri*3);
+		memset(newtangents, 0, sizeof(float)*4*r->ntri*3);
+	}
 
 
 	/* if we have colours, make up a new structure for them to stream to, and also
@@ -494,6 +537,12 @@ void stream_polyrep(void *innode, void *coord, void *fogCoord, void *color, void
 			do_glNormal3fv(&newnorms[i], r->normal+3*nori);
 		}
 		
+		if(newtangents) {
+			/* out of range: leave zero, do not borrow another vertex's tangent */
+			if (r->tanindex[i] < (GLuint)tn->vector.n)
+				copy_tangent(&newtangents[i*4], tn->vector.p[r->tanindex[i]].c);
+		}
+
 		if(hasc) {
 			if(ncolors) {
 				/* ColorMaterial -> these set Material too */
@@ -650,6 +699,9 @@ void stream_polyrep(void *innode, void *coord, void *fogCoord, void *color, void
 	FREE_IF_NZ(r->normal);
 	r->normal = (float *)newnorms;
 	FREE_IF_NZ(r->flat_normal);
+	FREE_IF_NZ(r->tangent);
+	r->tangent = newtangents;
+	FREE_IF_NZ(r->tanindex);
 	r->oindex = r->cindex;  //transfer cindex to oindex before copying newcindex to cindex, for skinning
 	r->cindex = NULL;
 	FREE_IF_NZ(r->cindex);
@@ -707,6 +759,12 @@ void stream_polyrep(void *innode, void *coord, void *fogCoord, void *color, void
 		FW_GL_BINDBUFFER(GL_ARRAY_BUFFER,r->VBO_buffers[NORMAL_VBO]);
 		glBufferData(GL_ARRAY_BUFFER,r->ntri*sizeof(struct SFColor)*3,r->normal, GL_STATIC_DRAW);
 		//FREE_IF_NZ(r->normal);
+	}
+
+	if (r->tangent) {
+		if (r->VBO_buffers[TANGENT_VBO] == 0) glGenBuffers(1,&r->VBO_buffers[TANGENT_VBO]);
+		FW_GL_BINDBUFFER(GL_ARRAY_BUFFER,r->VBO_buffers[TANGENT_VBO]);
+		glBufferData(GL_ARRAY_BUFFER,sizeof(float)*4*r->ntri*3,r->tangent, GL_STATIC_DRAW);
 	}
 
 	if (r->color) {

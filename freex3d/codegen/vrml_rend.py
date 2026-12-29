@@ -179,6 +179,7 @@ DEFAULT_CONTAINER_SOURCE = (
     ("StaticGroup", ("children",)),
     ("StringSensor", ("children",)),
     ("Switch", ("children", "skin")),
+    ("Tangent", ("tangent",)),
     ("Teapot", ("geometry",)),
     ("Pyramid", ("geometry",)),
     ("Text", ("geometry",)),

@@ -220,6 +220,7 @@ struct X3D_PolyRep { /* Currently a bit wasteful, because copying */
 	GLuint* cindex;   /* triples (per triangle) */
 	GLuint* colindex;   /* triples (per triangle) */
 	GLuint* norindex;
+	GLuint* tanindex; /* per-corner index into Tangent.vector, or null */
 	GLuint* tcindex; /* triples or null */
 	GLuint* tri_indices;
 	GLuint* wire_indices;
@@ -229,6 +230,7 @@ struct X3D_PolyRep { /* Currently a bit wasteful, because copying */
 	float* actualFog; /* float (per point) */
 	float* color; /* triples or null */
 	float* normal; /* triples or null */
+	float* tangent; /* quads (xyz,w) per corner, or null */
 	float* flat_normal; /*triples or null*/
 	int last_normal_type; /* 0=regular 1=flat last normal type we put in the vbo normal buffer */
 	int last_index_type; /* 0=regular 1=wire last vertex index type we put in the vbo index buffer */

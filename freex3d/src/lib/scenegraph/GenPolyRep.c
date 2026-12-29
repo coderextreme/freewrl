@@ -818,6 +818,7 @@ void make_genericfaceset(struct X3D_IndexedFaceSet *node) {
 			MARK_EVENT (X3D_NODE(node), offsetof (struct X3D_IndexedFaceSet, fogCoord));
 			MARK_EVENT (X3D_NODE(node), offsetof (struct X3D_IndexedFaceSet, metadata));
 			MARK_EVENT (X3D_NODE(node), offsetof (struct X3D_IndexedFaceSet, normal));
+			MARK_EVENT (X3D_NODE(node), offsetof (struct X3D_IndexedFaceSet, tangent));
 			MARK_EVENT (X3D_NODE(node), offsetof (struct X3D_IndexedFaceSet, texCoord));
 
 			break;
@@ -868,6 +869,7 @@ void make_genericfaceset(struct X3D_IndexedFaceSet *node) {
 			MARK_EVENT (X3D_NODE(node), offsetof (struct X3D_IndexedTriangleStripSet, fogCoord));
 			MARK_EVENT (X3D_NODE(node), offsetof (struct X3D_IndexedTriangleStripSet, metadata));
 			MARK_EVENT (X3D_NODE(node), offsetof (struct X3D_IndexedTriangleStripSet, normal));
+			MARK_EVENT (X3D_NODE(node), offsetof (struct X3D_IndexedTriangleStripSet, tangent));
 			MARK_EVENT (X3D_NODE(node), offsetof (struct X3D_IndexedTriangleStripSet, texCoord));
 			MARK_EVENT (X3D_NODE(node), offsetof (struct X3D_IndexedTriangleStripSet, index));
 			break;
@@ -889,6 +891,7 @@ void make_genericfaceset(struct X3D_IndexedFaceSet *node) {
 			MARK_EVENT (X3D_NODE(node), offsetof (struct X3D_IndexedTriangleSet, fogCoord));
 			MARK_EVENT (X3D_NODE(node), offsetof (struct X3D_IndexedTriangleSet, metadata));
 			MARK_EVENT (X3D_NODE(node), offsetof (struct X3D_IndexedTriangleSet, normal));
+			MARK_EVENT (X3D_NODE(node), offsetof (struct X3D_IndexedTriangleSet, tangent));
 			MARK_EVENT (X3D_NODE(node), offsetof (struct X3D_IndexedTriangleSet, texCoord));
 			MARK_EVENT (X3D_NODE(node), offsetof (struct X3D_IndexedTriangleSet, index));
 			break;
@@ -910,6 +913,7 @@ void make_genericfaceset(struct X3D_IndexedFaceSet *node) {
 			MARK_EVENT (X3D_NODE(node), offsetof (struct X3D_IndexedTriangleStripSet, fogCoord));
 			MARK_EVENT (X3D_NODE(node), offsetof (struct X3D_IndexedTriangleStripSet, metadata));
 			MARK_EVENT (X3D_NODE(node), offsetof (struct X3D_IndexedTriangleStripSet, normal));
+			MARK_EVENT (X3D_NODE(node), offsetof (struct X3D_IndexedTriangleStripSet, tangent));
 			MARK_EVENT (X3D_NODE(node), offsetof (struct X3D_IndexedTriangleStripSet, texCoord));
 			MARK_EVENT (X3D_NODE(node), offsetof (struct X3D_IndexedTriangleStripSet, index));
 			break;
@@ -931,6 +935,7 @@ void make_genericfaceset(struct X3D_IndexedFaceSet *node) {
 			MARK_EVENT (X3D_NODE(node), offsetof (struct X3D_TriangleFanSet, fogCoord));
 			MARK_EVENT (X3D_NODE(node), offsetof (struct X3D_TriangleFanSet, metadata));
 			MARK_EVENT (X3D_NODE(node), offsetof (struct X3D_TriangleFanSet, normal));
+			MARK_EVENT (X3D_NODE(node), offsetof (struct X3D_TriangleFanSet, tangent));
 			MARK_EVENT (X3D_NODE(node), offsetof (struct X3D_TriangleFanSet, texCoord));
 			break;
 		case NODE_TriangleSet:
@@ -950,6 +955,7 @@ void make_genericfaceset(struct X3D_IndexedFaceSet *node) {
 			MARK_EVENT (X3D_NODE(node), offsetof (struct X3D_TriangleSet, fogCoord));
 			MARK_EVENT (X3D_NODE(node), offsetof (struct X3D_TriangleSet, metadata));
 			MARK_EVENT (X3D_NODE(node), offsetof (struct X3D_TriangleSet, normal));
+			MARK_EVENT (X3D_NODE(node), offsetof (struct X3D_TriangleSet, tangent));
 			MARK_EVENT (X3D_NODE(node), offsetof (struct X3D_TriangleSet, texCoord));
 			break;
 		case NODE_TriangleStripSet:
@@ -970,6 +976,7 @@ void make_genericfaceset(struct X3D_IndexedFaceSet *node) {
 			MARK_EVENT (X3D_NODE(node), offsetof (struct X3D_TriangleStripSet, fogCoord));
 			MARK_EVENT (X3D_NODE(node), offsetof (struct X3D_TriangleStripSet, metadata));
 			MARK_EVENT (X3D_NODE(node), offsetof (struct X3D_TriangleStripSet, normal));
+			MARK_EVENT (X3D_NODE(node), offsetof (struct X3D_TriangleStripSet, tangent));
 			MARK_EVENT (X3D_NODE(node), offsetof (struct X3D_TriangleStripSet, texCoord));
 			break;
             
@@ -990,6 +997,7 @@ void make_genericfaceset(struct X3D_IndexedFaceSet *node) {
 			MARK_EVENT (X3D_NODE(node), offsetof (struct X3D_IndexedQuadSet, fogCoord));
 			MARK_EVENT (X3D_NODE(node), offsetof (struct X3D_IndexedQuadSet, metadata));
 			MARK_EVENT (X3D_NODE(node), offsetof (struct X3D_IndexedQuadSet, normal));
+			MARK_EVENT (X3D_NODE(node), offsetof (struct X3D_IndexedQuadSet, tangent));
 			MARK_EVENT (X3D_NODE(node), offsetof (struct X3D_IndexedQuadSet, texCoord));
 			MARK_EVENT (X3D_NODE(node), offsetof (struct X3D_IndexedQuadSet, index));
 			break;
@@ -1011,6 +1019,7 @@ void make_genericfaceset(struct X3D_IndexedFaceSet *node) {
 			MARK_EVENT (X3D_NODE(node), offsetof (struct X3D_QuadSet, fogCoord));
 			MARK_EVENT (X3D_NODE(node), offsetof (struct X3D_QuadSet, metadata));
 			MARK_EVENT (X3D_NODE(node), offsetof (struct X3D_QuadSet, normal));
+			MARK_EVENT (X3D_NODE(node), offsetof (struct X3D_QuadSet, tangent));
 			MARK_EVENT (X3D_NODE(node), offsetof (struct X3D_QuadSet, texCoord));
 			break;
 
@@ -1189,6 +1198,9 @@ void make_genericfaceset(struct X3D_IndexedFaceSet *node) {
 	cindex = rep_->cindex = MALLOC(GLuint *, sizeof(*(rep_->cindex))*3*(ntri));
 	colindex = rep_->colindex = MALLOC(GLuint *, sizeof(*(rep_->colindex))*3*(ntri));
 	norindex = rep_->norindex = MALLOC(GLuint *,sizeof(*(rep_->norindex))*3*ntri);
+	FREE_IF_NZ(rep_->tanindex);
+	rep_->tanindex = MALLOC(GLuint *,sizeof(GLuint)*3*ntri);
+	memset(rep_->tanindex,0,sizeof(GLuint)*3*ntri);
 
     FREE_IF_NZ(rep_->normal);
 	/* if we calculate normals, we use a normal per point, NOT per triangle */
@@ -1437,6 +1449,20 @@ void make_genericfaceset(struct X3D_IndexedFaceSet *node) {
 							rep_->normal[vert_ind*3+2],this_face,rep_->norindex[vert_ind]);
 						*/
 					}
+				}
+
+				/* Vertex Tangent: ordered and counted like a Normal node, whether or
+				   not one is present. Unused unless there is a Tangent node. */
+				{
+					int itan;
+					if (norin) {
+						if (npv) itan = orig_normalIndex->p[min(this_coord+tg->Tess.global_IFS_Coords[i], norin-1)];
+						else itan = orig_normalIndex->p[min(this_face, norin-1)];
+					} else {
+						if (npv) itan = cindex[vert_ind];
+						else itan = this_face;
+					}
+					rep_->tanindex[vert_ind] = (GLuint)itan;
 				}
 
 				/* Vertex Colours */

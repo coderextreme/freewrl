@@ -1244,6 +1244,7 @@ extern char *parser_getNameFromNode(struct X3D_Node* node);
 	"systemParameters",
 	"tailTime",
 	"talksTo",
+	"tangent",
 	"targetObject",
 	"tau",
 	"tdlType",
@@ -2116,6 +2117,7 @@ const int EVENT_IN_COUNT = ARR_SIZE(EVENT_IN);
 	"suspensionForce",
 	"tailTime",
 	"talksTo",
+	"tangent",
 	"targetObject",
 	"tau",
 	"tdlType",
@@ -3063,6 +3065,7 @@ const char *NODES[] = {
 	"StringSensor",
 	"SurfaceEmitter",
 	"Switch",
+	"Tangent",
 	"Teapot",
 	"TexCoordChaser2D",
 	"TexCoordDamper2D",
@@ -3438,6 +3441,7 @@ const short NODE_DEFAULT_CONTAINER[][7] = {
 {FIELDNAMES_children,0,0,0,0,0,0},
 {FIELDNAMES_emitter,0,0,0,0,0,0},
 {FIELDNAMES_children,FIELDNAMES_skin,0,0,0,0,0},
+{FIELDNAMES_tangent,0,0,0,0,0,0},
 {FIELDNAMES_geometry,0,0,0,0,0,0},
 {FIELDNAMES_children,0,0,0,0,0,0},
 {FIELDNAMES_children,0,0,0,0,0,0},
@@ -4485,6 +4489,8 @@ struct X3D_Virt virt_SurfaceEmitter = { NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,
 void child_Switch(struct X3D_Switch *);
 struct X3D_Virt virt_Switch = { NULL,NULL,(void *)child_Switch,NULL,NULL,NULL,NULL,NULL,NULL,NULL};
 
+struct X3D_Virt virt_Tangent = { NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL};
+
 void render_Teapot(struct X3D_Teapot *);
 void rendray_Teapot(struct X3D_Teapot *);
 void collide_Teapot(struct X3D_Teapot *);
@@ -4954,6 +4960,7 @@ struct X3D_Virt* virtTable[] = {
 	 &virt_StringSensor,
 	 &virt_SurfaceEmitter,
 	 &virt_Switch,
+	 &virt_Tangent,
 	 &virt_Teapot,
 	 &virt_TexCoordChaser2D,
 	 &virt_TexCoordDamper2D,
@@ -7257,6 +7264,7 @@ const int OFFSETS_IndexedFaceSet[] = {
 	(int) FIELDNAMES_fogCoord, (int) offsetof (struct X3D_IndexedFaceSet, fogCoord),  (int) FIELDTYPE_SFNode, (int) KW_inputOutput, (int) (SPEC_X3D31 | SPEC_X3D32 | SPEC_X3D33), (int) UNCA_NONE,
 	(int) FIELDNAMES_metadata, (int) offsetof (struct X3D_IndexedFaceSet, metadata),  (int) FIELDTYPE_SFNode, (int) KW_inputOutput, (int) (SPEC_X3D30 | SPEC_X3D31 | SPEC_X3D32 | SPEC_X3D33), (int) UNCA_NONE,
 	(int) FIELDNAMES_normal, (int) offsetof (struct X3D_IndexedFaceSet, normal),  (int) FIELDTYPE_SFNode, (int) KW_inputOutput, (int) (SPEC_VRML | SPEC_X3D30 | SPEC_X3D31 | SPEC_X3D32 | SPEC_X3D33), (int) UNCA_NONE,
+	(int) FIELDNAMES_tangent, (int) offsetof (struct X3D_IndexedFaceSet, tangent),  (int) FIELDTYPE_SFNode, (int) KW_inputOutput, (int) (SPEC_X3D40), (int) UNCA_NONE,
 	(int) FIELDNAMES_texCoord, (int) offsetof (struct X3D_IndexedFaceSet, texCoord),  (int) FIELDTYPE_SFNode, (int) KW_inputOutput, (int) (SPEC_VRML | SPEC_X3D30 | SPEC_X3D31 | SPEC_X3D32 | SPEC_X3D33), (int) UNCA_NONE,
 	(int) FIELDNAMES_ccw, (int) offsetof (struct X3D_IndexedFaceSet, ccw),  (int) FIELDTYPE_SFBool, (int) KW_initializeOnly, (int) (SPEC_VRML | SPEC_X3D30 | SPEC_X3D31 | SPEC_X3D32 | SPEC_X3D33), (int) UNCA_NONE,
 	(int) FIELDNAMES_colorIndex, (int) offsetof (struct X3D_IndexedFaceSet, colorIndex),  (int) FIELDTYPE_MFInt32, (int) KW_initializeOnly, (int) (SPEC_VRML | SPEC_X3D30 | SPEC_X3D31 | SPEC_X3D32 | SPEC_X3D33), (int) UNCA_NONE,
@@ -7302,6 +7310,7 @@ const int OFFSETS_IndexedQuadSet[] = {
 	(int) FIELDNAMES_fogCoord, (int) offsetof (struct X3D_IndexedQuadSet, fogCoord),  (int) FIELDTYPE_SFNode, (int) KW_inputOutput, (int) (SPEC_X3D31 | SPEC_X3D32 | SPEC_X3D33), (int) UNCA_NONE,
 	(int) FIELDNAMES_metadata, (int) offsetof (struct X3D_IndexedQuadSet, metadata),  (int) FIELDTYPE_SFNode, (int) KW_inputOutput, (int) (SPEC_X3D30 | SPEC_X3D31 | SPEC_X3D32 | SPEC_X3D33), (int) UNCA_NONE,
 	(int) FIELDNAMES_normal, (int) offsetof (struct X3D_IndexedQuadSet, normal),  (int) FIELDTYPE_SFNode, (int) KW_inputOutput, (int) (SPEC_VRML | SPEC_X3D30 | SPEC_X3D31 | SPEC_X3D32 | SPEC_X3D33), (int) UNCA_NONE,
+	(int) FIELDNAMES_tangent, (int) offsetof (struct X3D_IndexedQuadSet, tangent),  (int) FIELDTYPE_SFNode, (int) KW_inputOutput, (int) (SPEC_X3D40), (int) UNCA_NONE,
 	(int) FIELDNAMES_texCoord, (int) offsetof (struct X3D_IndexedQuadSet, texCoord),  (int) FIELDTYPE_SFNode, (int) KW_inputOutput, (int) (SPEC_VRML | SPEC_X3D30 | SPEC_X3D31 | SPEC_X3D32 | SPEC_X3D33), (int) UNCA_NONE,
 	(int) FIELDNAMES_ccw, (int) offsetof (struct X3D_IndexedQuadSet, ccw),  (int) FIELDTYPE_SFBool, (int) KW_initializeOnly, (int) (SPEC_X3D30 | SPEC_X3D31 | SPEC_X3D32 | SPEC_X3D33), (int) UNCA_NONE,
 	(int) FIELDNAMES_index, (int) offsetof (struct X3D_IndexedQuadSet, index),  (int) FIELDTYPE_MFInt32, (int) KW_initializeOnly, (int) (SPEC_VRML | SPEC_X3D30 | SPEC_X3D31 | SPEC_X3D32 | SPEC_X3D33), (int) UNCA_NONE,
@@ -7319,6 +7328,7 @@ const int OFFSETS_IndexedTriangleFanSet[] = {
 	(int) FIELDNAMES_fogCoord, (int) offsetof (struct X3D_IndexedTriangleFanSet, fogCoord),  (int) FIELDTYPE_SFNode, (int) KW_inputOutput, (int) (SPEC_X3D31 | SPEC_X3D32 | SPEC_X3D33), (int) UNCA_NONE,
 	(int) FIELDNAMES_metadata, (int) offsetof (struct X3D_IndexedTriangleFanSet, metadata),  (int) FIELDTYPE_SFNode, (int) KW_inputOutput, (int) (SPEC_X3D30 | SPEC_X3D31 | SPEC_X3D32 | SPEC_X3D33), (int) UNCA_NONE,
 	(int) FIELDNAMES_normal, (int) offsetof (struct X3D_IndexedTriangleFanSet, normal),  (int) FIELDTYPE_SFNode, (int) KW_inputOutput, (int) (SPEC_X3D30 | SPEC_X3D31 | SPEC_X3D32 | SPEC_X3D33), (int) UNCA_NONE,
+	(int) FIELDNAMES_tangent, (int) offsetof (struct X3D_IndexedTriangleFanSet, tangent),  (int) FIELDTYPE_SFNode, (int) KW_inputOutput, (int) (SPEC_X3D40), (int) UNCA_NONE,
 	(int) FIELDNAMES_texCoord, (int) offsetof (struct X3D_IndexedTriangleFanSet, texCoord),  (int) FIELDTYPE_SFNode, (int) KW_inputOutput, (int) (SPEC_X3D30 | SPEC_X3D31 | SPEC_X3D32 | SPEC_X3D33), (int) UNCA_NONE,
 	(int) FIELDNAMES_ccw, (int) offsetof (struct X3D_IndexedTriangleFanSet, ccw),  (int) FIELDTYPE_SFBool, (int) KW_initializeOnly, (int) (SPEC_X3D30 | SPEC_X3D31 | SPEC_X3D32 | SPEC_X3D33), (int) UNCA_NONE,
 	(int) FIELDNAMES_colorPerVertex, (int) offsetof (struct X3D_IndexedTriangleFanSet, colorPerVertex),  (int) FIELDTYPE_SFBool, (int) KW_initializeOnly, (int) (SPEC_X3D30 | SPEC_X3D31 | SPEC_X3D32 | SPEC_X3D33), (int) UNCA_NONE,
@@ -7336,6 +7346,7 @@ const int OFFSETS_IndexedTriangleSet[] = {
 	(int) FIELDNAMES_fogCoord, (int) offsetof (struct X3D_IndexedTriangleSet, fogCoord),  (int) FIELDTYPE_SFNode, (int) KW_inputOutput, (int) (SPEC_X3D31 | SPEC_X3D32 | SPEC_X3D33), (int) UNCA_NONE,
 	(int) FIELDNAMES_metadata, (int) offsetof (struct X3D_IndexedTriangleSet, metadata),  (int) FIELDTYPE_SFNode, (int) KW_inputOutput, (int) (SPEC_X3D30 | SPEC_X3D31 | SPEC_X3D32 | SPEC_X3D33), (int) UNCA_NONE,
 	(int) FIELDNAMES_normal, (int) offsetof (struct X3D_IndexedTriangleSet, normal),  (int) FIELDTYPE_SFNode, (int) KW_inputOutput, (int) (SPEC_X3D30 | SPEC_X3D31 | SPEC_X3D32 | SPEC_X3D33), (int) UNCA_NONE,
+	(int) FIELDNAMES_tangent, (int) offsetof (struct X3D_IndexedTriangleSet, tangent),  (int) FIELDTYPE_SFNode, (int) KW_inputOutput, (int) (SPEC_X3D40), (int) UNCA_NONE,
 	(int) FIELDNAMES_texCoord, (int) offsetof (struct X3D_IndexedTriangleSet, texCoord),  (int) FIELDTYPE_SFNode, (int) KW_inputOutput, (int) (SPEC_X3D30 | SPEC_X3D31 | SPEC_X3D32 | SPEC_X3D33), (int) UNCA_NONE,
 	(int) FIELDNAMES_ccw, (int) offsetof (struct X3D_IndexedTriangleSet, ccw),  (int) FIELDTYPE_SFBool, (int) KW_initializeOnly, (int) (SPEC_X3D30 | SPEC_X3D31 | SPEC_X3D32 | SPEC_X3D33), (int) UNCA_NONE,
 	(int) FIELDNAMES_colorPerVertex, (int) offsetof (struct X3D_IndexedTriangleSet, colorPerVertex),  (int) FIELDTYPE_SFBool, (int) KW_initializeOnly, (int) (SPEC_X3D30 | SPEC_X3D31 | SPEC_X3D32 | SPEC_X3D33), (int) UNCA_NONE,
@@ -7353,6 +7364,7 @@ const int OFFSETS_IndexedTriangleStripSet[] = {
 	(int) FIELDNAMES_fogCoord, (int) offsetof (struct X3D_IndexedTriangleStripSet, fogCoord),  (int) FIELDTYPE_SFNode, (int) KW_inputOutput, (int) (SPEC_X3D31 | SPEC_X3D32 | SPEC_X3D33), (int) UNCA_NONE,
 	(int) FIELDNAMES_metadata, (int) offsetof (struct X3D_IndexedTriangleStripSet, metadata),  (int) FIELDTYPE_SFNode, (int) KW_inputOutput, (int) (SPEC_X3D30 | SPEC_X3D31 | SPEC_X3D32 | SPEC_X3D33), (int) UNCA_NONE,
 	(int) FIELDNAMES_normal, (int) offsetof (struct X3D_IndexedTriangleStripSet, normal),  (int) FIELDTYPE_SFNode, (int) KW_inputOutput, (int) (SPEC_X3D30 | SPEC_X3D31 | SPEC_X3D32 | SPEC_X3D33), (int) UNCA_NONE,
+	(int) FIELDNAMES_tangent, (int) offsetof (struct X3D_IndexedTriangleStripSet, tangent),  (int) FIELDTYPE_SFNode, (int) KW_inputOutput, (int) (SPEC_X3D40), (int) UNCA_NONE,
 	(int) FIELDNAMES_texCoord, (int) offsetof (struct X3D_IndexedTriangleStripSet, texCoord),  (int) FIELDTYPE_SFNode, (int) KW_inputOutput, (int) (SPEC_X3D30 | SPEC_X3D31 | SPEC_X3D32 | SPEC_X3D33), (int) UNCA_NONE,
 	(int) FIELDNAMES_ccw, (int) offsetof (struct X3D_IndexedTriangleStripSet, ccw),  (int) FIELDTYPE_SFBool, (int) KW_initializeOnly, (int) (SPEC_X3D30 | SPEC_X3D31 | SPEC_X3D32 | SPEC_X3D33), (int) UNCA_NONE,
 	(int) FIELDNAMES_colorPerVertex, (int) offsetof (struct X3D_IndexedTriangleStripSet, colorPerVertex),  (int) FIELDTYPE_SFBool, (int) KW_initializeOnly, (int) (SPEC_X3D30 | SPEC_X3D31 | SPEC_X3D32 | SPEC_X3D33), (int) UNCA_NONE,
@@ -9150,6 +9162,7 @@ const int OFFSETS_QuadSet[] = {
 	(int) FIELDNAMES_fogCoord, (int) offsetof (struct X3D_QuadSet, fogCoord),  (int) FIELDTYPE_SFNode, (int) KW_inputOutput, (int) (SPEC_X3D31 | SPEC_X3D32 | SPEC_X3D33), (int) UNCA_NONE,
 	(int) FIELDNAMES_metadata, (int) offsetof (struct X3D_QuadSet, metadata),  (int) FIELDTYPE_SFNode, (int) KW_inputOutput, (int) (SPEC_X3D30 | SPEC_X3D31 | SPEC_X3D32 | SPEC_X3D33), (int) UNCA_NONE,
 	(int) FIELDNAMES_normal, (int) offsetof (struct X3D_QuadSet, normal),  (int) FIELDTYPE_SFNode, (int) KW_inputOutput, (int) (SPEC_VRML | SPEC_X3D30 | SPEC_X3D31 | SPEC_X3D32 | SPEC_X3D33), (int) UNCA_NONE,
+	(int) FIELDNAMES_tangent, (int) offsetof (struct X3D_QuadSet, tangent),  (int) FIELDTYPE_SFNode, (int) KW_inputOutput, (int) (SPEC_X3D40), (int) UNCA_NONE,
 	(int) FIELDNAMES_texCoord, (int) offsetof (struct X3D_QuadSet, texCoord),  (int) FIELDTYPE_SFNode, (int) KW_inputOutput, (int) (SPEC_VRML | SPEC_X3D30 | SPEC_X3D31 | SPEC_X3D32 | SPEC_X3D33), (int) UNCA_NONE,
 	(int) FIELDNAMES_ccw, (int) offsetof (struct X3D_QuadSet, ccw),  (int) FIELDTYPE_SFBool, (int) KW_initializeOnly, (int) (SPEC_X3D30 | SPEC_X3D31 | SPEC_X3D32 | SPEC_X3D33), (int) UNCA_NONE,
 	(int) FIELDNAMES_colorPerVertex, (int) offsetof (struct X3D_QuadSet, colorPerVertex),  (int) FIELDTYPE_SFBool, (int) KW_initializeOnly, (int) (SPEC_X3D30 | SPEC_X3D31 | SPEC_X3D32 | SPEC_X3D33), (int) UNCA_NONE,
@@ -9767,6 +9780,11 @@ const int OFFSETS_Switch[] = {
 	(int) FIELDNAMES___isX3D, (int) offsetof (struct X3D_Switch, __isX3D),  (int) FIELDTYPE_SFBool, (int) KW_initializeOnly, (int) 0, (int) 0,
 	-1, -1, -1, -1, -1, -1};
 
+const int OFFSETS_Tangent[] = {
+	(int) FIELDNAMES_metadata, (int) offsetof (struct X3D_Tangent, metadata),  (int) FIELDTYPE_SFNode, (int) KW_inputOutput, (int) (SPEC_X3D40), (int) UNCA_NONE,
+	(int) FIELDNAMES_vector, (int) offsetof (struct X3D_Tangent, vector),  (int) FIELDTYPE_MFVec4f, (int) KW_inputOutput, (int) (SPEC_X3D40), (int) UNCA_NONE,
+	-1, -1, -1, -1, -1, -1};
+
 const int OFFSETS_Teapot[] = {
 	(int) FIELDNAMES_metadata, (int) offsetof (struct X3D_Teapot, metadata),  (int) FIELDTYPE_SFNode, (int) KW_inputOutput, (int) (SPEC_X3D30 | SPEC_X3D31 | SPEC_X3D32 | SPEC_X3D33), (int) UNCA_NONE,
 	(int) FIELDNAMES_solid, (int) offsetof (struct X3D_Teapot, solid),  (int) FIELDTYPE_SFBool, (int) KW_initializeOnly, (int) (SPEC_X3D30 | SPEC_X3D31 | SPEC_X3D32 | SPEC_X3D33), (int) UNCA_NONE,
@@ -10182,6 +10200,7 @@ const int OFFSETS_TriangleFanSet[] = {
 	(int) FIELDNAMES_fogCoord, (int) offsetof (struct X3D_TriangleFanSet, fogCoord),  (int) FIELDTYPE_SFNode, (int) KW_inputOutput, (int) (SPEC_X3D31 | SPEC_X3D32 | SPEC_X3D33), (int) UNCA_NONE,
 	(int) FIELDNAMES_metadata, (int) offsetof (struct X3D_TriangleFanSet, metadata),  (int) FIELDTYPE_SFNode, (int) KW_inputOutput, (int) (SPEC_X3D30 | SPEC_X3D31 | SPEC_X3D32 | SPEC_X3D33), (int) UNCA_NONE,
 	(int) FIELDNAMES_normal, (int) offsetof (struct X3D_TriangleFanSet, normal),  (int) FIELDTYPE_SFNode, (int) KW_inputOutput, (int) (SPEC_X3D30 | SPEC_X3D31 | SPEC_X3D32 | SPEC_X3D33), (int) UNCA_NONE,
+	(int) FIELDNAMES_tangent, (int) offsetof (struct X3D_TriangleFanSet, tangent),  (int) FIELDTYPE_SFNode, (int) KW_inputOutput, (int) (SPEC_X3D40), (int) UNCA_NONE,
 	(int) FIELDNAMES_texCoord, (int) offsetof (struct X3D_TriangleFanSet, texCoord),  (int) FIELDTYPE_SFNode, (int) KW_inputOutput, (int) (SPEC_X3D30 | SPEC_X3D31 | SPEC_X3D32 | SPEC_X3D33), (int) UNCA_NONE,
 	(int) FIELDNAMES_ccw, (int) offsetof (struct X3D_TriangleFanSet, ccw),  (int) FIELDTYPE_SFBool, (int) KW_initializeOnly, (int) (SPEC_X3D30 | SPEC_X3D31 | SPEC_X3D32 | SPEC_X3D33), (int) UNCA_NONE,
 	(int) FIELDNAMES_colorPerVertex, (int) offsetof (struct X3D_TriangleFanSet, colorPerVertex),  (int) FIELDTYPE_SFBool, (int) KW_initializeOnly, (int) (SPEC_X3D30 | SPEC_X3D31 | SPEC_X3D32 | SPEC_X3D33), (int) UNCA_NONE,
@@ -10197,6 +10216,7 @@ const int OFFSETS_TriangleSet[] = {
 	(int) FIELDNAMES_fogCoord, (int) offsetof (struct X3D_TriangleSet, fogCoord),  (int) FIELDTYPE_SFNode, (int) KW_inputOutput, (int) (SPEC_X3D31 | SPEC_X3D32 | SPEC_X3D33), (int) UNCA_NONE,
 	(int) FIELDNAMES_metadata, (int) offsetof (struct X3D_TriangleSet, metadata),  (int) FIELDTYPE_SFNode, (int) KW_inputOutput, (int) (SPEC_X3D30 | SPEC_X3D31 | SPEC_X3D32 | SPEC_X3D33), (int) UNCA_NONE,
 	(int) FIELDNAMES_normal, (int) offsetof (struct X3D_TriangleSet, normal),  (int) FIELDTYPE_SFNode, (int) KW_inputOutput, (int) (SPEC_X3D30 | SPEC_X3D31 | SPEC_X3D32 | SPEC_X3D33), (int) UNCA_NONE,
+	(int) FIELDNAMES_tangent, (int) offsetof (struct X3D_TriangleSet, tangent),  (int) FIELDTYPE_SFNode, (int) KW_inputOutput, (int) (SPEC_X3D40), (int) UNCA_NONE,
 	(int) FIELDNAMES_texCoord, (int) offsetof (struct X3D_TriangleSet, texCoord),  (int) FIELDTYPE_SFNode, (int) KW_inputOutput, (int) (SPEC_X3D30 | SPEC_X3D31 | SPEC_X3D32 | SPEC_X3D33), (int) UNCA_NONE,
 	(int) FIELDNAMES_ccw, (int) offsetof (struct X3D_TriangleSet, ccw),  (int) FIELDTYPE_SFBool, (int) KW_initializeOnly, (int) (SPEC_X3D30 | SPEC_X3D31 | SPEC_X3D32 | SPEC_X3D33), (int) UNCA_NONE,
 	(int) FIELDNAMES_colorPerVertex, (int) offsetof (struct X3D_TriangleSet, colorPerVertex),  (int) FIELDTYPE_SFBool, (int) KW_initializeOnly, (int) (SPEC_X3D30 | SPEC_X3D31 | SPEC_X3D32 | SPEC_X3D33), (int) UNCA_NONE,
@@ -10221,6 +10241,7 @@ const int OFFSETS_TriangleStripSet[] = {
 	(int) FIELDNAMES_metadata, (int) offsetof (struct X3D_TriangleStripSet, metadata),  (int) FIELDTYPE_SFNode, (int) KW_inputOutput, (int) (SPEC_X3D30 | SPEC_X3D31 | SPEC_X3D32 | SPEC_X3D33), (int) UNCA_NONE,
 	(int) FIELDNAMES_normal, (int) offsetof (struct X3D_TriangleStripSet, normal),  (int) FIELDTYPE_SFNode, (int) KW_inputOutput, (int) (SPEC_X3D30 | SPEC_X3D31 | SPEC_X3D32 | SPEC_X3D33), (int) UNCA_NONE,
 	(int) FIELDNAMES_stripCount, (int) offsetof (struct X3D_TriangleStripSet, stripCount),  (int) FIELDTYPE_MFInt32, (int) KW_initializeOnly, (int) (SPEC_X3D30 | SPEC_X3D31 | SPEC_X3D32 | SPEC_X3D33), (int) UNCA_NONE,
+	(int) FIELDNAMES_tangent, (int) offsetof (struct X3D_TriangleStripSet, tangent),  (int) FIELDTYPE_SFNode, (int) KW_inputOutput, (int) (SPEC_X3D40), (int) UNCA_NONE,
 	(int) FIELDNAMES_texCoord, (int) offsetof (struct X3D_TriangleStripSet, texCoord),  (int) FIELDTYPE_SFNode, (int) KW_inputOutput, (int) (SPEC_X3D30 | SPEC_X3D31 | SPEC_X3D32 | SPEC_X3D33), (int) UNCA_NONE,
 	(int) FIELDNAMES_ccw, (int) offsetof (struct X3D_TriangleStripSet, ccw),  (int) FIELDTYPE_SFBool, (int) KW_initializeOnly, (int) (SPEC_X3D30 | SPEC_X3D31 | SPEC_X3D32 | SPEC_X3D33), (int) UNCA_NONE,
 	(int) FIELDNAMES_colorPerVertex, (int) offsetof (struct X3D_TriangleStripSet, colorPerVertex),  (int) FIELDTYPE_SFBool, (int) KW_initializeOnly, (int) (SPEC_X3D30 | SPEC_X3D31 | SPEC_X3D32 | SPEC_X3D33), (int) UNCA_NONE,
@@ -10771,6 +10792,7 @@ const int *NODE_OFFSETS[] = {
 	OFFSETS_StringSensor,
 	OFFSETS_SurfaceEmitter,
 	OFFSETS_Switch,
+	OFFSETS_Tangent,
 	OFFSETS_Teapot,
 	OFFSETS_TexCoordChaser2D,
 	OFFSETS_TexCoordDamper2D,
@@ -11405,6 +11427,7 @@ void *createNewX3DNode0 (int nt) {
 		case NODE_StringSensor : {tmp = MALLOC (struct X3D_StringSensor *, size = sizeof (struct X3D_StringSensor)); break;}
 		case NODE_SurfaceEmitter : {tmp = MALLOC (struct X3D_SurfaceEmitter *, size = sizeof (struct X3D_SurfaceEmitter)); break;}
 		case NODE_Switch : {tmp = MALLOC (struct X3D_Switch *, size = sizeof (struct X3D_Switch)); break;}
+		case NODE_Tangent : {tmp = MALLOC (struct X3D_Tangent *, size = sizeof (struct X3D_Tangent)); break;}
 		case NODE_Teapot : {tmp = MALLOC (struct X3D_Teapot *, size = sizeof (struct X3D_Teapot)); break;}
 		case NODE_TexCoordChaser2D : {tmp = MALLOC (struct X3D_TexCoordChaser2D *, size = sizeof (struct X3D_TexCoordChaser2D)); break;}
 		case NODE_TexCoordDamper2D : {tmp = MALLOC (struct X3D_TexCoordDamper2D *, size = sizeof (struct X3D_TexCoordDamper2D)); break;}
@@ -14251,6 +14274,7 @@ void *createNewX3DNode0 (int nt) {
 			tmp2->fogCoord = NULL;
 			tmp2->metadata = NULL;
 			tmp2->normal = NULL;
+			tmp2->tangent = NULL;
 			tmp2->texCoord = NULL;
 			tmp2->ccw = TRUE;
 			tmp2->colorIndex.n=0; tmp2->colorIndex.p=0;
@@ -14302,6 +14326,7 @@ void *createNewX3DNode0 (int nt) {
 			tmp2->fogCoord = NULL;
 			tmp2->metadata = NULL;
 			tmp2->normal = NULL;
+			tmp2->tangent = NULL;
 			tmp2->texCoord = NULL;
 			tmp2->ccw = TRUE;
 			tmp2->index.n=0; tmp2->index.p=0;
@@ -14322,6 +14347,7 @@ void *createNewX3DNode0 (int nt) {
 			tmp2->fogCoord = NULL;
 			tmp2->metadata = NULL;
 			tmp2->normal = NULL;
+			tmp2->tangent = NULL;
 			tmp2->texCoord = NULL;
 			tmp2->ccw = TRUE;
 			tmp2->colorPerVertex = TRUE;
@@ -14342,6 +14368,7 @@ void *createNewX3DNode0 (int nt) {
 			tmp2->fogCoord = NULL;
 			tmp2->metadata = NULL;
 			tmp2->normal = NULL;
+			tmp2->tangent = NULL;
 			tmp2->texCoord = NULL;
 			tmp2->ccw = TRUE;
 			tmp2->colorPerVertex = TRUE;
@@ -14362,6 +14389,7 @@ void *createNewX3DNode0 (int nt) {
 			tmp2->fogCoord = NULL;
 			tmp2->metadata = NULL;
 			tmp2->normal = NULL;
+			tmp2->tangent = NULL;
 			tmp2->texCoord = NULL;
 			tmp2->ccw = TRUE;
 			tmp2->colorPerVertex = TRUE;
@@ -16629,6 +16657,7 @@ void *createNewX3DNode0 (int nt) {
 			tmp2->fogCoord = NULL;
 			tmp2->metadata = NULL;
 			tmp2->normal = NULL;
+			tmp2->tangent = NULL;
 			tmp2->texCoord = NULL;
 			tmp2->ccw = TRUE;
 			tmp2->colorPerVertex = TRUE;
@@ -17354,6 +17383,14 @@ void *createNewX3DNode0 (int nt) {
 			tmp2->_defaultContainer = 0;
 		break;
 		}
+		case NODE_Tangent : {
+			struct X3D_Tangent * tmp2;
+			tmp2 = (struct X3D_Tangent *) tmp;
+			tmp2->metadata = NULL;
+			tmp2->vector.n=0; tmp2->vector.p=0;
+			tmp2->_defaultContainer = 0;
+		break;
+		}
 		case NODE_Teapot : {
 			struct X3D_Teapot * tmp2;
 			tmp2 = (struct X3D_Teapot *) tmp;
@@ -17876,6 +17913,7 @@ void *createNewX3DNode0 (int nt) {
 			tmp2->fogCoord = NULL;
 			tmp2->metadata = NULL;
 			tmp2->normal = NULL;
+			tmp2->tangent = NULL;
 			tmp2->texCoord = NULL;
 			tmp2->ccw = TRUE;
 			tmp2->colorPerVertex = TRUE;
@@ -17894,6 +17932,7 @@ void *createNewX3DNode0 (int nt) {
 			tmp2->fogCoord = NULL;
 			tmp2->metadata = NULL;
 			tmp2->normal = NULL;
+			tmp2->tangent = NULL;
 			tmp2->texCoord = NULL;
 			tmp2->ccw = TRUE;
 			tmp2->colorPerVertex = TRUE;
@@ -17924,6 +17963,7 @@ void *createNewX3DNode0 (int nt) {
 			tmp2->metadata = NULL;
 			tmp2->normal = NULL;
 			tmp2->stripCount.n=0; tmp2->stripCount.p=0;
+			tmp2->tangent = NULL;
 			tmp2->texCoord = NULL;
 			tmp2->ccw = TRUE;
 			tmp2->colorPerVertex = TRUE;
@@ -21004,6 +21044,7 @@ void dump_scene (FILE *fp, int level, struct X3D_Node* node) {
 			spacer fprintf (fp," metadata (SFNode):\n"); dump_scene(fp,level+1,tmp->metadata); 
 		    }
 			spacer fprintf (fp," normal (SFNode):\n"); dump_scene(fp,level+1,tmp->normal); 
+			spacer fprintf (fp," tangent (SFNode):\n"); dump_scene(fp,level+1,tmp->tangent); 
 			spacer fprintf (fp," texCoord (SFNode):\n"); dump_scene(fp,level+1,tmp->texCoord); 
 		    break;
 		}
@@ -21035,6 +21076,7 @@ void dump_scene (FILE *fp, int level, struct X3D_Node* node) {
 			spacer fprintf (fp," metadata (SFNode):\n"); dump_scene(fp,level+1,tmp->metadata); 
 		    }
 			spacer fprintf (fp," normal (SFNode):\n"); dump_scene(fp,level+1,tmp->normal); 
+			spacer fprintf (fp," tangent (SFNode):\n"); dump_scene(fp,level+1,tmp->tangent); 
 			spacer fprintf (fp," texCoord (SFNode):\n"); dump_scene(fp,level+1,tmp->texCoord); 
 		    break;
 		}
@@ -21051,6 +21093,7 @@ void dump_scene (FILE *fp, int level, struct X3D_Node* node) {
 			spacer fprintf (fp," metadata (SFNode):\n"); dump_scene(fp,level+1,tmp->metadata); 
 		    }
 			spacer fprintf (fp," normal (SFNode):\n"); dump_scene(fp,level+1,tmp->normal); 
+			spacer fprintf (fp," tangent (SFNode):\n"); dump_scene(fp,level+1,tmp->tangent); 
 			spacer fprintf (fp," texCoord (SFNode):\n"); dump_scene(fp,level+1,tmp->texCoord); 
 			spacer fprintf (fp," index (MFInt32):\n");
 			for (i=0; i<tmp->index.n; i++) { spacer fprintf (fp,"			%d: \t%d\n",i,tmp->index.p[i]); }
@@ -21069,6 +21112,7 @@ void dump_scene (FILE *fp, int level, struct X3D_Node* node) {
 			spacer fprintf (fp," metadata (SFNode):\n"); dump_scene(fp,level+1,tmp->metadata); 
 		    }
 			spacer fprintf (fp," normal (SFNode):\n"); dump_scene(fp,level+1,tmp->normal); 
+			spacer fprintf (fp," tangent (SFNode):\n"); dump_scene(fp,level+1,tmp->tangent); 
 			spacer fprintf (fp," texCoord (SFNode):\n"); dump_scene(fp,level+1,tmp->texCoord); 
 			spacer fprintf (fp," index (MFInt32):\n");
 			for (i=0; i<tmp->index.n; i++) { spacer fprintf (fp,"			%d: \t%d\n",i,tmp->index.p[i]); }
@@ -21087,6 +21131,7 @@ void dump_scene (FILE *fp, int level, struct X3D_Node* node) {
 			spacer fprintf (fp," metadata (SFNode):\n"); dump_scene(fp,level+1,tmp->metadata); 
 		    }
 			spacer fprintf (fp," normal (SFNode):\n"); dump_scene(fp,level+1,tmp->normal); 
+			spacer fprintf (fp," tangent (SFNode):\n"); dump_scene(fp,level+1,tmp->tangent); 
 			spacer fprintf (fp," texCoord (SFNode):\n"); dump_scene(fp,level+1,tmp->texCoord); 
 			spacer fprintf (fp," index (MFInt32):\n");
 			for (i=0; i<tmp->index.n; i++) { spacer fprintf (fp,"			%d: \t%d\n",i,tmp->index.p[i]); }
@@ -23205,6 +23250,7 @@ void dump_scene (FILE *fp, int level, struct X3D_Node* node) {
 			spacer fprintf (fp," metadata (SFNode):\n"); dump_scene(fp,level+1,tmp->metadata); 
 		    }
 			spacer fprintf (fp," normal (SFNode):\n"); dump_scene(fp,level+1,tmp->normal); 
+			spacer fprintf (fp," tangent (SFNode):\n"); dump_scene(fp,level+1,tmp->tangent); 
 			spacer fprintf (fp," texCoord (SFNode):\n"); dump_scene(fp,level+1,tmp->texCoord); 
 		    break;
 		}
@@ -23956,6 +24002,17 @@ void dump_scene (FILE *fp, int level, struct X3D_Node* node) {
 			spacer fprintf (fp," bboxDisplay (SFBool) \t%d\n",tmp->bboxDisplay);
 		    break;
 		}
+		case NODE_Tangent : {
+			struct X3D_Tangent *tmp;
+			tmp = (struct X3D_Tangent *) node;
+			UNUSED(tmp); // compiler warning mitigation
+		    if(allFields) {
+			spacer fprintf (fp," metadata (SFNode):\n"); dump_scene(fp,level+1,tmp->metadata); 
+		    }
+			spacer fprintf (fp," vector (MFVec4f):\n");
+			for (i=0; i<tmp->vector.n; i++) { spacer fprintf (fp,"			%d: \t[%4.3f, %4.3f, %4.3f, %4.3f]\n",i,(tmp->vector.p[i]).c[0], (tmp->vector.p[i]).c[1],(tmp->vector.p[i]).c[2],(tmp->vector.p[i]).c[3]); }
+		    break;
+		}
 		case NODE_Teapot : {
 			struct X3D_Teapot *tmp;
 			tmp = (struct X3D_Teapot *) node;
@@ -24504,6 +24561,7 @@ void dump_scene (FILE *fp, int level, struct X3D_Node* node) {
 			spacer fprintf (fp," metadata (SFNode):\n"); dump_scene(fp,level+1,tmp->metadata); 
 		    }
 			spacer fprintf (fp," normal (SFNode):\n"); dump_scene(fp,level+1,tmp->normal); 
+			spacer fprintf (fp," tangent (SFNode):\n"); dump_scene(fp,level+1,tmp->tangent); 
 			spacer fprintf (fp," texCoord (SFNode):\n"); dump_scene(fp,level+1,tmp->texCoord); 
 		    break;
 		}
@@ -24520,6 +24578,7 @@ void dump_scene (FILE *fp, int level, struct X3D_Node* node) {
 			spacer fprintf (fp," metadata (SFNode):\n"); dump_scene(fp,level+1,tmp->metadata); 
 		    }
 			spacer fprintf (fp," normal (SFNode):\n"); dump_scene(fp,level+1,tmp->normal); 
+			spacer fprintf (fp," tangent (SFNode):\n"); dump_scene(fp,level+1,tmp->tangent); 
 			spacer fprintf (fp," texCoord (SFNode):\n"); dump_scene(fp,level+1,tmp->texCoord); 
 		    break;
 		}
@@ -24547,6 +24606,7 @@ void dump_scene (FILE *fp, int level, struct X3D_Node* node) {
 			spacer fprintf (fp," metadata (SFNode):\n"); dump_scene(fp,level+1,tmp->metadata); 
 		    }
 			spacer fprintf (fp," normal (SFNode):\n"); dump_scene(fp,level+1,tmp->normal); 
+			spacer fprintf (fp," tangent (SFNode):\n"); dump_scene(fp,level+1,tmp->tangent); 
 			spacer fprintf (fp," texCoord (SFNode):\n"); dump_scene(fp,level+1,tmp->texCoord); 
 		    break;
 		}
@@ -25195,6 +25255,7 @@ int getSAI_X3DNodeType (int FreeWRLNodeType) {
 	case NODE_StringSensor: return X3DKeyDeviceSensorNode; break;
 	case NODE_SurfaceEmitter: return X3DParticleEmitterNode; break;
 	case NODE_Switch: return X3DGroupingNode; break;
+	case NODE_Tangent: return X3DTangentNode; break;
 	case NODE_Teapot: return X3DGeometryNode; break;
 	case NODE_TexCoordChaser2D: return X3DChaserNode; break;
 	case NODE_TexCoordDamper2D: return X3DDamperNode; break;

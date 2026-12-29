@@ -328,7 +328,8 @@ GLEWContext * glewGetContext();
 #define TEXTURE_VBO2 7
 #define TEXTURE_VBO3 8
 #define CINDEX_VBO 9
-#define VBO_COUNT 10
+#define TANGENT_VBO 10
+#define VBO_COUNT 11
 
 
 void fv_setScreenDim(int wi, int he);
@@ -444,6 +445,7 @@ typedef struct s_shader_capabilities{
 	GLint ntexcombo;
 	GLint Vertices;
 	GLint Normals;
+	GLint Tangents;
 	GLint Colours;
 	GLint TexCoords[MAX_MULTITEXTURE];
 	GLint nTexCoordChannels;
@@ -866,6 +868,8 @@ void resetGeometry();
 	/* geometry rendering - varies on whether we are using appearance shaders, etc */
 	#define FW_VERTEX_POINTER_TYPE 44354
 	#define FW_NORMAL_POINTER_TYPE 5434
+	#define FW_TANGENT_POINTER_TYPE 5435
+	#define FW_GL_TANGENT_POINTER(dataType, stride, pointer) {sendAttribToGPU(FW_TANGENT_POINTER_TYPE, 4, dataType, GL_FALSE, stride, pointer,0,__FILE__,__LINE__); }
 	#define FW_FOG_POINTER_TYPE 33888 //?? how geenerate these numbers
 	#define FW_COLOR_POINTER_TYPE 12453
 	#define FW_TEXCOORD_POINTER_TYPE 67655

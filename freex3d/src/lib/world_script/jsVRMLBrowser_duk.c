@@ -296,6 +296,7 @@ struct string_int lookup_X3DConstants[] = {
 	{"X3DColorNode",},
 	{"X3DProtoInstance",},
 	{"X3DNormalNode",},
+	{"X3DTangentNode",},
 	{"X3DTextureCoordinateNode",},
 	{"X3DFontStyleNode",},
 	{"X3DGroupingNode ",},

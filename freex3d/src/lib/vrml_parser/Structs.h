@@ -403,50 +403,51 @@ typedef int indexT;
 #define NODE_StringSensor	324
 #define NODE_SurfaceEmitter	325
 #define NODE_Switch	326
-#define NODE_Teapot	327
-#define NODE_TexCoordChaser2D	328
-#define NODE_TexCoordDamper2D	329
-#define NODE_Text	330
-#define NODE_TextureBackground	331
-#define NODE_TextureCoordinate	332
-#define NODE_TextureCoordinate3D	333
-#define NODE_TextureCoordinate4D	334
-#define NODE_TextureCoordinateGenerator	335
-#define NODE_TextureProjector	336
-#define NODE_TextureProjectorParallel	337
-#define NODE_TextureProjectorPoint	338
-#define NODE_TextureProperties	339
-#define NODE_TextureTransform	340
-#define NODE_TextureTransform3D	341
-#define NODE_TextureTransformGenerator	342
-#define NODE_TextureTransformMatrix3D	343
-#define NODE_Tile	344
-#define NODE_TimeSensor	345
-#define NODE_TimeTrigger	346
-#define NODE_ToneMappedVolumeStyle	347
-#define NODE_TouchSensor	348
-#define NODE_TrackingSensor	349
-#define NODE_Transform	350
-#define NODE_TransformSensor	351
-#define NODE_TransmitterPdu	352
-#define NODE_TriangleFanSet	353
-#define NODE_TriangleSet	354
-#define NODE_TriangleSet2D	355
-#define NODE_TriangleStripSet	356
-#define NODE_TwoSidedMaterial	357
-#define NODE_UniversalJoint	358
-#define NODE_UnlitMaterial	359
-#define NODE_VectorInterpolator	360
-#define NODE_Viewpoint	361
-#define NODE_ViewpointGroup	362
-#define NODE_Viewport	363
-#define NODE_VisibilitySensor	364
-#define NODE_VolumeData	365
-#define NODE_VolumeEmitter	366
-#define NODE_VolumePickSensor	367
-#define NODE_WaveShaper	368
-#define NODE_WindPhysicsModel	369
-#define NODE_WorldInfo	370
+#define NODE_Tangent	327
+#define NODE_Teapot	328
+#define NODE_TexCoordChaser2D	329
+#define NODE_TexCoordDamper2D	330
+#define NODE_Text	331
+#define NODE_TextureBackground	332
+#define NODE_TextureCoordinate	333
+#define NODE_TextureCoordinate3D	334
+#define NODE_TextureCoordinate4D	335
+#define NODE_TextureCoordinateGenerator	336
+#define NODE_TextureProjector	337
+#define NODE_TextureProjectorParallel	338
+#define NODE_TextureProjectorPoint	339
+#define NODE_TextureProperties	340
+#define NODE_TextureTransform	341
+#define NODE_TextureTransform3D	342
+#define NODE_TextureTransformGenerator	343
+#define NODE_TextureTransformMatrix3D	344
+#define NODE_Tile	345
+#define NODE_TimeSensor	346
+#define NODE_TimeTrigger	347
+#define NODE_ToneMappedVolumeStyle	348
+#define NODE_TouchSensor	349
+#define NODE_TrackingSensor	350
+#define NODE_Transform	351
+#define NODE_TransformSensor	352
+#define NODE_TransmitterPdu	353
+#define NODE_TriangleFanSet	354
+#define NODE_TriangleSet	355
+#define NODE_TriangleSet2D	356
+#define NODE_TriangleStripSet	357
+#define NODE_TwoSidedMaterial	358
+#define NODE_UniversalJoint	359
+#define NODE_UnlitMaterial	360
+#define NODE_VectorInterpolator	361
+#define NODE_Viewpoint	362
+#define NODE_ViewpointGroup	363
+#define NODE_Viewport	364
+#define NODE_VisibilitySensor	365
+#define NODE_VolumeData	366
+#define NODE_VolumeEmitter	367
+#define NODE_VolumePickSensor	368
+#define NODE_WaveShaper	369
+#define NODE_WindPhysicsModel	370
+#define NODE_WorldInfo	371
 
 
 /* Table of built-in fieldIds */
@@ -1628,127 +1629,128 @@ extern const int FIELDNAMES_COUNT;
 #define FIELDNAMES_systemParameters	1173
 #define FIELDNAMES_tailTime	1174
 #define FIELDNAMES_talksTo	1175
-#define FIELDNAMES_targetObject	1176
-#define FIELDNAMES_tau	1177
-#define FIELDNAMES_tdlType	1178
-#define FIELDNAMES_teePose	1179
-#define FIELDNAMES_tessellation	1180
-#define FIELDNAMES_tessellationScale	1181
-#define FIELDNAMES_texCoord	1182
-#define FIELDNAMES_texCoordIndex	1183
-#define FIELDNAMES_texCoordKey	1184
-#define FIELDNAMES_texCoordRamp	1185
-#define FIELDNAMES_textBounds	1186
-#define FIELDNAMES_texture	1187
-#define FIELDNAMES_textureCompression	1188
-#define FIELDNAMES_texturePriority	1189
-#define FIELDNAMES_textureProperties	1190
-#define FIELDNAMES_textureTransform	1191
-#define FIELDNAMES_threshold	1192
-#define FIELDNAMES_tickTime	1193
-#define FIELDNAMES_time	1194
-#define FIELDNAMES_timeOut	1195
-#define FIELDNAMES_timestamp	1196
-#define FIELDNAMES_title	1197
-#define FIELDNAMES_toggle	1198
-#define FIELDNAMES_tolerance	1199
-#define FIELDNAMES_top	1200
-#define FIELDNAMES_topTexture	1201
-#define FIELDNAMES_topToBottom	1202
-#define FIELDNAMES_topUrl	1203
-#define FIELDNAMES_torques	1204
-#define FIELDNAMES_touchTime	1205
-#define FIELDNAMES_touches_changed	1206
-#define FIELDNAMES_trackCurrentView	1207
-#define FIELDNAMES_trackPoint_changed	1208
-#define FIELDNAMES_trackPoints_changed	1209
-#define FIELDNAMES_trajectoryCurve	1210
-#define FIELDNAMES_transferFunction	1211
-#define FIELDNAMES_transitionComplete	1212
-#define FIELDNAMES_transitionStart	1213
-#define FIELDNAMES_transitionTime	1214
-#define FIELDNAMES_transitionType	1215
-#define FIELDNAMES_transitionWeight	1216
-#define FIELDNAMES_translation	1217
-#define FIELDNAMES_translationOffset	1218
-#define FIELDNAMES_translation_changed	1219
-#define FIELDNAMES_translucency	1220
-#define FIELDNAMES_translucencyRange	1221
-#define FIELDNAMES_translucencySurfaces	1222
-#define FIELDNAMES_transmitFrequencyBandwidth	1223
-#define FIELDNAMES_transmitState	1224
-#define FIELDNAMES_transmitterApplicationID	1225
-#define FIELDNAMES_transmitterEntityID	1226
-#define FIELDNAMES_transmitterRadioID	1227
-#define FIELDNAMES_transmitterSiteID	1228
-#define FIELDNAMES_transparency	1229
-#define FIELDNAMES_triggerTime	1230
-#define FIELDNAMES_triggerTrue	1231
-#define FIELDNAMES_triggerValue	1232
-#define FIELDNAMES_trimmingContour	1233
-#define FIELDNAMES_turbulence	1234
-#define FIELDNAMES_type	1235
-#define FIELDNAMES_type16dashes	1236
-#define FIELDNAMES_type16wiggles	1237
-#define FIELDNAMES_uClosed	1238
-#define FIELDNAMES_uDimension	1239
-#define FIELDNAMES_uKnot	1240
-#define FIELDNAMES_uOrder	1241
-#define FIELDNAMES_uTessellation	1242
-#define FIELDNAMES_ulimit	1243
-#define FIELDNAMES_upDirection	1244
-#define FIELDNAMES_upVector	1245
-#define FIELDNAMES_update	1246
-#define FIELDNAMES_url	1247
-#define FIELDNAMES_useFiniteRotation	1248
-#define FIELDNAMES_useGeometry	1249
-#define FIELDNAMES_useGlobalGravity	1250
-#define FIELDNAMES_vClosed	1251
-#define FIELDNAMES_vDimension	1252
-#define FIELDNAMES_vIewAll	1253
-#define FIELDNAMES_vKnot	1254
-#define FIELDNAMES_vOrder	1255
-#define FIELDNAMES_vTessellation	1256
-#define FIELDNAMES_value	1257
-#define FIELDNAMES_valueChanged	1258
-#define FIELDNAMES_value_changed	1259
-#define FIELDNAMES_values	1260
-#define FIELDNAMES_variation	1261
-#define FIELDNAMES_vector	1262
-#define FIELDNAMES_version	1263
-#define FIELDNAMES_vertexCount	1264
-#define FIELDNAMES_vertices	1265
-#define FIELDNAMES_viewpoint	1266
-#define FIELDNAMES_viewpoints	1267
-#define FIELDNAMES_viewport	1268
-#define FIELDNAMES_visibilityLimit	1269
-#define FIELDNAMES_visibilityRange	1270
-#define FIELDNAMES_visible	1271
-#define FIELDNAMES_visibles	1272
-#define FIELDNAMES_visualization	1273
-#define FIELDNAMES_voxels	1274
-#define FIELDNAMES_walkSurface	1275
-#define FIELDNAMES_warhead	1276
-#define FIELDNAMES_warmColor	1277
-#define FIELDNAMES_watchList	1278
-#define FIELDNAMES_weight	1279
-#define FIELDNAMES_weightConstant1	1280
-#define FIELDNAMES_weightConstant2	1281
-#define FIELDNAMES_weightFunction1	1282
-#define FIELDNAMES_weightFunction2	1283
-#define FIELDNAMES_weightTransferFunction1	1284
-#define FIELDNAMES_weightTransferFunction2	1285
-#define FIELDNAMES_whichChoice	1286
-#define FIELDNAMES_whichGeometry	1287
-#define FIELDNAMES_writeInterval	1288
-#define FIELDNAMES_xDimension	1289
-#define FIELDNAMES_xSpacing	1290
-#define FIELDNAMES_x_false_origin	1291
-#define FIELDNAMES_yScale	1292
-#define FIELDNAMES_yUp	1293
-#define FIELDNAMES_y_false_origin	1294
-#define FIELDNAMES_zDimension	1295
-#define FIELDNAMES_zSpacing	1296
+#define FIELDNAMES_tangent	1176
+#define FIELDNAMES_targetObject	1177
+#define FIELDNAMES_tau	1178
+#define FIELDNAMES_tdlType	1179
+#define FIELDNAMES_teePose	1180
+#define FIELDNAMES_tessellation	1181
+#define FIELDNAMES_tessellationScale	1182
+#define FIELDNAMES_texCoord	1183
+#define FIELDNAMES_texCoordIndex	1184
+#define FIELDNAMES_texCoordKey	1185
+#define FIELDNAMES_texCoordRamp	1186
+#define FIELDNAMES_textBounds	1187
+#define FIELDNAMES_texture	1188
+#define FIELDNAMES_textureCompression	1189
+#define FIELDNAMES_texturePriority	1190
+#define FIELDNAMES_textureProperties	1191
+#define FIELDNAMES_textureTransform	1192
+#define FIELDNAMES_threshold	1193
+#define FIELDNAMES_tickTime	1194
+#define FIELDNAMES_time	1195
+#define FIELDNAMES_timeOut	1196
+#define FIELDNAMES_timestamp	1197
+#define FIELDNAMES_title	1198
+#define FIELDNAMES_toggle	1199
+#define FIELDNAMES_tolerance	1200
+#define FIELDNAMES_top	1201
+#define FIELDNAMES_topTexture	1202
+#define FIELDNAMES_topToBottom	1203
+#define FIELDNAMES_topUrl	1204
+#define FIELDNAMES_torques	1205
+#define FIELDNAMES_touchTime	1206
+#define FIELDNAMES_touches_changed	1207
+#define FIELDNAMES_trackCurrentView	1208
+#define FIELDNAMES_trackPoint_changed	1209
+#define FIELDNAMES_trackPoints_changed	1210
+#define FIELDNAMES_trajectoryCurve	1211
+#define FIELDNAMES_transferFunction	1212
+#define FIELDNAMES_transitionComplete	1213
+#define FIELDNAMES_transitionStart	1214
+#define FIELDNAMES_transitionTime	1215
+#define FIELDNAMES_transitionType	1216
+#define FIELDNAMES_transitionWeight	1217
+#define FIELDNAMES_translation	1218
+#define FIELDNAMES_translationOffset	1219
+#define FIELDNAMES_translation_changed	1220
+#define FIELDNAMES_translucency	1221
+#define FIELDNAMES_translucencyRange	1222
+#define FIELDNAMES_translucencySurfaces	1223
+#define FIELDNAMES_transmitFrequencyBandwidth	1224
+#define FIELDNAMES_transmitState	1225
+#define FIELDNAMES_transmitterApplicationID	1226
+#define FIELDNAMES_transmitterEntityID	1227
+#define FIELDNAMES_transmitterRadioID	1228
+#define FIELDNAMES_transmitterSiteID	1229
+#define FIELDNAMES_transparency	1230
+#define FIELDNAMES_triggerTime	1231
+#define FIELDNAMES_triggerTrue	1232
+#define FIELDNAMES_triggerValue	1233
+#define FIELDNAMES_trimmingContour	1234
+#define FIELDNAMES_turbulence	1235
+#define FIELDNAMES_type	1236
+#define FIELDNAMES_type16dashes	1237
+#define FIELDNAMES_type16wiggles	1238
+#define FIELDNAMES_uClosed	1239
+#define FIELDNAMES_uDimension	1240
+#define FIELDNAMES_uKnot	1241
+#define FIELDNAMES_uOrder	1242
+#define FIELDNAMES_uTessellation	1243
+#define FIELDNAMES_ulimit	1244
+#define FIELDNAMES_upDirection	1245
+#define FIELDNAMES_upVector	1246
+#define FIELDNAMES_update	1247
+#define FIELDNAMES_url	1248
+#define FIELDNAMES_useFiniteRotation	1249
+#define FIELDNAMES_useGeometry	1250
+#define FIELDNAMES_useGlobalGravity	1251
+#define FIELDNAMES_vClosed	1252
+#define FIELDNAMES_vDimension	1253
+#define FIELDNAMES_vIewAll	1254
+#define FIELDNAMES_vKnot	1255
+#define FIELDNAMES_vOrder	1256
+#define FIELDNAMES_vTessellation	1257
+#define FIELDNAMES_value	1258
+#define FIELDNAMES_valueChanged	1259
+#define FIELDNAMES_value_changed	1260
+#define FIELDNAMES_values	1261
+#define FIELDNAMES_variation	1262
+#define FIELDNAMES_vector	1263
+#define FIELDNAMES_version	1264
+#define FIELDNAMES_vertexCount	1265
+#define FIELDNAMES_vertices	1266
+#define FIELDNAMES_viewpoint	1267
+#define FIELDNAMES_viewpoints	1268
+#define FIELDNAMES_viewport	1269
+#define FIELDNAMES_visibilityLimit	1270
+#define FIELDNAMES_visibilityRange	1271
+#define FIELDNAMES_visible	1272
+#define FIELDNAMES_visibles	1273
+#define FIELDNAMES_visualization	1274
+#define FIELDNAMES_voxels	1275
+#define FIELDNAMES_walkSurface	1276
+#define FIELDNAMES_warhead	1277
+#define FIELDNAMES_warmColor	1278
+#define FIELDNAMES_watchList	1279
+#define FIELDNAMES_weight	1280
+#define FIELDNAMES_weightConstant1	1281
+#define FIELDNAMES_weightConstant2	1282
+#define FIELDNAMES_weightFunction1	1283
+#define FIELDNAMES_weightFunction2	1284
+#define FIELDNAMES_weightTransferFunction1	1285
+#define FIELDNAMES_weightTransferFunction2	1286
+#define FIELDNAMES_whichChoice	1287
+#define FIELDNAMES_whichGeometry	1288
+#define FIELDNAMES_writeInterval	1289
+#define FIELDNAMES_xDimension	1290
+#define FIELDNAMES_xSpacing	1291
+#define FIELDNAMES_x_false_origin	1292
+#define FIELDNAMES_yScale	1293
+#define FIELDNAMES_yUp	1294
+#define FIELDNAMES_y_false_origin	1295
+#define FIELDNAMES_zDimension	1296
+#define FIELDNAMES_zSpacing	1297
 
 const char *stringFieldType(int st);
 
@@ -2498,88 +2500,89 @@ extern const int EXPOSED_FIELD_COUNT;
 #define EXPOSED_FIELD_suspensionForce	517
 #define EXPOSED_FIELD_tailTime	518
 #define EXPOSED_FIELD_talksTo	519
-#define EXPOSED_FIELD_targetObject	520
-#define EXPOSED_FIELD_tau	521
-#define EXPOSED_FIELD_tdlType	522
-#define EXPOSED_FIELD_tessellation	523
-#define EXPOSED_FIELD_tessellationScale	524
-#define EXPOSED_FIELD_texCoord	525
-#define EXPOSED_FIELD_texture	526
-#define EXPOSED_FIELD_textureCompression	527
-#define EXPOSED_FIELD_texturePriority	528
-#define EXPOSED_FIELD_textureTransform	529
-#define EXPOSED_FIELD_threshold	530
-#define EXPOSED_FIELD_timeOut	531
-#define EXPOSED_FIELD_title	532
-#define EXPOSED_FIELD_tolerance	533
-#define EXPOSED_FIELD_top	534
-#define EXPOSED_FIELD_topTexture	535
-#define EXPOSED_FIELD_topUrl	536
-#define EXPOSED_FIELD_torques	537
-#define EXPOSED_FIELD_trackCurrentView	538
-#define EXPOSED_FIELD_trajectoryCurve	539
-#define EXPOSED_FIELD_transferFunction	540
-#define EXPOSED_FIELD_transitionTime	541
-#define EXPOSED_FIELD_transitionType	542
-#define EXPOSED_FIELD_translation	543
-#define EXPOSED_FIELD_translationOffset	544
-#define EXPOSED_FIELD_translucency	545
-#define EXPOSED_FIELD_translucencyRange	546
-#define EXPOSED_FIELD_translucencySurfaces	547
-#define EXPOSED_FIELD_transmitFrequencyBandwidth	548
-#define EXPOSED_FIELD_transmitState	549
-#define EXPOSED_FIELD_transmitterApplicationID	550
-#define EXPOSED_FIELD_transmitterEntityID	551
-#define EXPOSED_FIELD_transmitterRadioID	552
-#define EXPOSED_FIELD_transmitterSiteID	553
-#define EXPOSED_FIELD_transparency	554
-#define EXPOSED_FIELD_trimmingContour	555
-#define EXPOSED_FIELD_turbulence	556
-#define EXPOSED_FIELD_type	557
-#define EXPOSED_FIELD_type16dashes	558
-#define EXPOSED_FIELD_type16wiggles	559
-#define EXPOSED_FIELD_uDimension	560
-#define EXPOSED_FIELD_uOrder	561
-#define EXPOSED_FIELD_uTessellation	562
-#define EXPOSED_FIELD_ulimit	563
-#define EXPOSED_FIELD_upVector	564
-#define EXPOSED_FIELD_update	565
-#define EXPOSED_FIELD_url	566
-#define EXPOSED_FIELD_useFiniteRotation	567
-#define EXPOSED_FIELD_useGeometry	568
-#define EXPOSED_FIELD_useGlobalGravity	569
-#define EXPOSED_FIELD_vDimension	570
-#define EXPOSED_FIELD_vIewAll	571
-#define EXPOSED_FIELD_vOrder	572
-#define EXPOSED_FIELD_vTessellation	573
-#define EXPOSED_FIELD_value	574
-#define EXPOSED_FIELD_values	575
-#define EXPOSED_FIELD_variation	576
-#define EXPOSED_FIELD_vector	577
-#define EXPOSED_FIELD_version	578
-#define EXPOSED_FIELD_vertexCount	579
-#define EXPOSED_FIELD_vertices	580
-#define EXPOSED_FIELD_viewpoints	581
-#define EXPOSED_FIELD_viewport	582
-#define EXPOSED_FIELD_visibilityLimit	583
-#define EXPOSED_FIELD_visibilityRange	584
-#define EXPOSED_FIELD_visible	585
-#define EXPOSED_FIELD_visibles	586
-#define EXPOSED_FIELD_visualization	587
-#define EXPOSED_FIELD_voxels	588
-#define EXPOSED_FIELD_walkSurface	589
-#define EXPOSED_FIELD_warhead	590
-#define EXPOSED_FIELD_warmColor	591
-#define EXPOSED_FIELD_watchList	592
-#define EXPOSED_FIELD_weight	593
-#define EXPOSED_FIELD_weightConstant1	594
-#define EXPOSED_FIELD_weightConstant2	595
-#define EXPOSED_FIELD_weightTransferFunction1	596
-#define EXPOSED_FIELD_weightTransferFunction2	597
-#define EXPOSED_FIELD_whichChoice	598
-#define EXPOSED_FIELD_whichGeometry	599
-#define EXPOSED_FIELD_writeInterval	600
-#define EXPOSED_FIELD_yScale	601
+#define EXPOSED_FIELD_tangent	520
+#define EXPOSED_FIELD_targetObject	521
+#define EXPOSED_FIELD_tau	522
+#define EXPOSED_FIELD_tdlType	523
+#define EXPOSED_FIELD_tessellation	524
+#define EXPOSED_FIELD_tessellationScale	525
+#define EXPOSED_FIELD_texCoord	526
+#define EXPOSED_FIELD_texture	527
+#define EXPOSED_FIELD_textureCompression	528
+#define EXPOSED_FIELD_texturePriority	529
+#define EXPOSED_FIELD_textureTransform	530
+#define EXPOSED_FIELD_threshold	531
+#define EXPOSED_FIELD_timeOut	532
+#define EXPOSED_FIELD_title	533
+#define EXPOSED_FIELD_tolerance	534
+#define EXPOSED_FIELD_top	535
+#define EXPOSED_FIELD_topTexture	536
+#define EXPOSED_FIELD_topUrl	537
+#define EXPOSED_FIELD_torques	538
+#define EXPOSED_FIELD_trackCurrentView	539
+#define EXPOSED_FIELD_trajectoryCurve	540
+#define EXPOSED_FIELD_transferFunction	541
+#define EXPOSED_FIELD_transitionTime	542
+#define EXPOSED_FIELD_transitionType	543
+#define EXPOSED_FIELD_translation	544
+#define EXPOSED_FIELD_translationOffset	545
+#define EXPOSED_FIELD_translucency	546
+#define EXPOSED_FIELD_translucencyRange	547
+#define EXPOSED_FIELD_translucencySurfaces	548
+#define EXPOSED_FIELD_transmitFrequencyBandwidth	549
+#define EXPOSED_FIELD_transmitState	550
+#define EXPOSED_FIELD_transmitterApplicationID	551
+#define EXPOSED_FIELD_transmitterEntityID	552
+#define EXPOSED_FIELD_transmitterRadioID	553
+#define EXPOSED_FIELD_transmitterSiteID	554
+#define EXPOSED_FIELD_transparency	555
+#define EXPOSED_FIELD_trimmingContour	556
+#define EXPOSED_FIELD_turbulence	557
+#define EXPOSED_FIELD_type	558
+#define EXPOSED_FIELD_type16dashes	559
+#define EXPOSED_FIELD_type16wiggles	560
+#define EXPOSED_FIELD_uDimension	561
+#define EXPOSED_FIELD_uOrder	562
+#define EXPOSED_FIELD_uTessellation	563
+#define EXPOSED_FIELD_ulimit	564
+#define EXPOSED_FIELD_upVector	565
+#define EXPOSED_FIELD_update	566
+#define EXPOSED_FIELD_url	567
+#define EXPOSED_FIELD_useFiniteRotation	568
+#define EXPOSED_FIELD_useGeometry	569
+#define EXPOSED_FIELD_useGlobalGravity	570
+#define EXPOSED_FIELD_vDimension	571
+#define EXPOSED_FIELD_vIewAll	572
+#define EXPOSED_FIELD_vOrder	573
+#define EXPOSED_FIELD_vTessellation	574
+#define EXPOSED_FIELD_value	575
+#define EXPOSED_FIELD_values	576
+#define EXPOSED_FIELD_variation	577
+#define EXPOSED_FIELD_vector	578
+#define EXPOSED_FIELD_version	579
+#define EXPOSED_FIELD_vertexCount	580
+#define EXPOSED_FIELD_vertices	581
+#define EXPOSED_FIELD_viewpoints	582
+#define EXPOSED_FIELD_viewport	583
+#define EXPOSED_FIELD_visibilityLimit	584
+#define EXPOSED_FIELD_visibilityRange	585
+#define EXPOSED_FIELD_visible	586
+#define EXPOSED_FIELD_visibles	587
+#define EXPOSED_FIELD_visualization	588
+#define EXPOSED_FIELD_voxels	589
+#define EXPOSED_FIELD_walkSurface	590
+#define EXPOSED_FIELD_warhead	591
+#define EXPOSED_FIELD_warmColor	592
+#define EXPOSED_FIELD_watchList	593
+#define EXPOSED_FIELD_weight	594
+#define EXPOSED_FIELD_weightConstant1	595
+#define EXPOSED_FIELD_weightConstant2	596
+#define EXPOSED_FIELD_weightTransferFunction1	597
+#define EXPOSED_FIELD_weightTransferFunction2	598
+#define EXPOSED_FIELD_whichChoice	599
+#define EXPOSED_FIELD_whichGeometry	600
+#define EXPOSED_FIELD_writeInterval	601
+#define EXPOSED_FIELD_yScale	602
 
 
 /* Table of built-in fieldIds */
@@ -7861,6 +7864,7 @@ struct X3D_IndexedFaceSet {
 	struct X3D_Node *fogCoord;
 	struct X3D_Node *metadata;
 	struct X3D_Node *normal;
+	struct X3D_Node *tangent;
 	struct X3D_Node *texCoord;
 	int ccw;
 	struct Multi_Int32 colorIndex;
@@ -7938,6 +7942,7 @@ struct X3D_IndexedQuadSet {
 	struct X3D_Node *fogCoord;
 	struct X3D_Node *metadata;
 	struct X3D_Node *normal;
+	struct X3D_Node *tangent;
 	struct X3D_Node *texCoord;
 	int ccw;
 	struct Multi_Int32 index;
@@ -7971,6 +7976,7 @@ struct X3D_IndexedTriangleFanSet {
 	struct X3D_Node *fogCoord;
 	struct X3D_Node *metadata;
 	struct X3D_Node *normal;
+	struct X3D_Node *tangent;
 	struct X3D_Node *texCoord;
 	int ccw;
 	int colorPerVertex;
@@ -8004,6 +8010,7 @@ struct X3D_IndexedTriangleSet {
 	struct X3D_Node *fogCoord;
 	struct X3D_Node *metadata;
 	struct X3D_Node *normal;
+	struct X3D_Node *tangent;
 	struct X3D_Node *texCoord;
 	int ccw;
 	int colorPerVertex;
@@ -8037,6 +8044,7 @@ struct X3D_IndexedTriangleStripSet {
 	struct X3D_Node *fogCoord;
 	struct X3D_Node *metadata;
 	struct X3D_Node *normal;
+	struct X3D_Node *tangent;
 	struct X3D_Node *texCoord;
 	int ccw;
 	int colorPerVertex;
@@ -12138,6 +12146,7 @@ struct X3D_QuadSet {
 	struct X3D_Node *fogCoord;
 	struct X3D_Node *metadata;
 	struct X3D_Node *normal;
+	struct X3D_Node *tangent;
 	struct X3D_Node *texCoord;
 	int ccw;
 	int colorPerVertex;
@@ -13316,6 +13325,27 @@ struct X3D_Switch {
 };
 extern struct X3D_Virt virt_Switch;
 /***********************/
+struct X3D_Tangent {
+       int _nodeType; /* unique integer for each type */ 
+       int _renderFlags; /*sensitive, etc */ 
+       int _hit; 
+       int _change; 
+       int _ichange; 
+       char * _fieldchange; 
+       struct Vector* _parentVector; 
+       double _dist; /*sorting for blending */ 
+       float _extent[6]; /* used for boundingboxes - +-x, +-y, +-z */ 
+       struct X3D_GeomRep *_intern; 
+       int referenceCount; /* if this reaches zero, nobody wants it anymore */ 
+       int _defaultContainer; /* holds the container */
+       void* _gc; /* ptr to vector of ptrs to free */
+       struct X3D_Node* _executionContext; /* scene or protoInstance */
+ 	/*** node specific data: *****/
+	struct X3D_Node *metadata;
+	struct Multi_Vec4f vector;
+};
+extern struct X3D_Virt virt_Tangent;
+/***********************/
 struct X3D_Teapot {
        int _nodeType; /* unique integer for each type */ 
        int _renderFlags; /*sensitive, etc */ 
@@ -14162,6 +14192,7 @@ struct X3D_TriangleFanSet {
 	struct X3D_Node *fogCoord;
 	struct X3D_Node *metadata;
 	struct X3D_Node *normal;
+	struct X3D_Node *tangent;
 	struct X3D_Node *texCoord;
 	int ccw;
 	int colorPerVertex;
@@ -14193,6 +14224,7 @@ struct X3D_TriangleSet {
 	struct X3D_Node *fogCoord;
 	struct X3D_Node *metadata;
 	struct X3D_Node *normal;
+	struct X3D_Node *tangent;
 	struct X3D_Node *texCoord;
 	int ccw;
 	int colorPerVertex;
@@ -14249,6 +14281,7 @@ struct X3D_TriangleStripSet {
 	struct X3D_Node *metadata;
 	struct X3D_Node *normal;
 	struct Multi_Int32 stripCount;
+	struct X3D_Node *tangent;
 	struct X3D_Node *texCoord;
 	int ccw;
 	int colorPerVertex;

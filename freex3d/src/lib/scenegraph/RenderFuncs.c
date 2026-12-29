@@ -551,6 +551,12 @@ ConsoleMessage ("myType %d, dataSize %d, dataType %d, stride %d\n",myType,dataSi
 			glVertexAttribPointer(me->Normals, 3, dataType, normalized, stride, pointer);
 		}
 			break;
+		case FW_TANGENT_POINTER_TYPE:
+		if (me->Tangents != -1) {
+			glEnableVertexAttribArray(me->Tangents);
+			glVertexAttribPointer(me->Tangents, dataSize, dataType, normalized, stride, pointer);
+		}
+			break;
 		case FW_FOG_POINTER_TYPE:
 		if (me->FogCoords != -1) {
 			glEnableVertexAttribArray(me->FogCoords);
